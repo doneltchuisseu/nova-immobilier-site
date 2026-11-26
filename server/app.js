@@ -88,6 +88,9 @@ function createApp(config = {}) {
     },
   }));
 
+  // Photos téléversées : servies depuis UPLOAD_DIR (disque persistant sur Render).
+  app.use('/uploads', express.static(cfg.UPLOAD_DIR, { maxAge: '7d', index: false }));
+
   // ---------- Helpers ----------
   function photosFor(terrainIds) {
     if (!terrainIds.length) return new Map();

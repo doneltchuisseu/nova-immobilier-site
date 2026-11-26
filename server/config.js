@@ -14,7 +14,7 @@ module.exports = {
   TRUST_PROXY: env.TRUST_PROXY === '1',
   DB_FILE: env.DB_FILE || path.join(ROOT, 'data', 'nova.db'),
   PUBLIC_DIR: path.join(ROOT, 'public'),
-  UPLOAD_DIR: path.join(ROOT, 'public', 'uploads'),
+  UPLOAD_DIR: env.UPLOAD_DIR || path.join(ROOT, 'public', 'uploads'),
   SESSION_TTL_MS: 8 * 60 * 60 * 1000,
   MAX_PHOTO_BYTES: 5 * 1024 * 1024,
   MAX_PHOTOS_PER_UPLOAD: 10,

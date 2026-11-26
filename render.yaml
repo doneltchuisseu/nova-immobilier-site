@@ -4,8 +4,8 @@ services:
     name: nova-immobilier
     runtime: node
     plan: starter            # un disque persistant est nécessaire pour la base et les photos
-    buildCommand: npm install && npm run seed
-    startCommand: npm start
+    buildCommand: npm install
+    startCommand: npm run seed && npm start
     healthCheckPath: /api/config
     envVars:
       - key: NODE_VERSION
@@ -28,6 +28,8 @@ services:
         value: www.novafoncier.com
       - key: DB_FILE
         value: /var/data/nova.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
     disk:
       name: nova-data
       mountPath: /var/data
