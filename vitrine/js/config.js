@@ -1,0 +1,1 @@
+window.NOVA_CONFIG = {"nom":"Nova Immobilier","ville":"Yaoundé","pays":"Cameroun","telephone":"+237 681 656 221","whatsapp":"237681656221","email":"novafoncier@gmail.com","site":"www.novafoncier.com","adresse":"Yaoundé, Cameroun","whatsappUrl":"https://wa.me/237681656221"};

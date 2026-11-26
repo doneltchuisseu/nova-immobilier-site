@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos terrains à Yaoundé | Catalogue Nova Immobilier</title>
+  <meta name="description" content="Catalogue des terrains disponibles à Yaoundé : photos, quartiers, superficies et prix en FCFA. Demandez une visite sur place avec Nova Immobilier.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="/terrains">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova Immobilier">
+  <meta property="og:title" content="Terrains à vendre à Yaoundé | Nova Immobilier">
+  <meta property="og:description" content="Parcourez les terrains disponibles à Yaoundé, avec prix en FCFA et visite sur demande.">
+  <meta property="og:locale" content="fr_CM">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" aria-label="Nova Immobilier, accueil">
+        <img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/terrains" aria-current="page">Terrains à vendre</a>
+        <a href="/services">Services</a>
+        <a href="/diaspora">Espace diaspora</a>
+        <a href="/a-propos">À propos</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn--gold btn--sm" href="/contact">Demander une visite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / Nos terrains</nav>
+        <span class="eyebrow eyebrow--light">Catalogue</span>
+        <h1>Nos terrains <em>disponibles</em></h1>
+        <p class="lead">Chaque parcelle est présentée avec sa photo, sa zone, sa superficie et son titre foncier. Prix sur demande, par WhatsApp.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <form class="filters" id="filters" role="search" aria-label="Filtrer les terrains">
+        <div class="field search">
+          <label for="q">Rechercher</label>
+          <input id="q" type="search" placeholder="Nom du terrain ou quartier" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="quartier">Quartier</label>
+          <select id="quartier"><option value="">Tous les quartiers</option></select>
+        </div>
+        <div class="field">
+          <label for="statut">Disponibilité</label>
+          <select id="statut">
+            <option value="">Tous</option>
+            <option value="disponible">Disponibles</option>
+            <option value="reserve">Réservés</option>
+            <option value="vendu">Vendus</option>
+          </select>
+        </div>
+        <button class="btn btn--line" type="reset" id="reset">Réinitialiser</button>
+      </form>
+    </div>
+
+    <section class="section section--flush-top-sm" aria-live="polite">
+      <div class="container">
+        <p class="count count--flush" id="count"></p>
+        <div class="grid-3" id="grid">
+          <div class="empty-state empty-state--full"><div class="spinner" aria-hidden="true"></div><p>Chargement du catalogue…</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section--white" aria-labelledby="projets-titre">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">Projets en cours</span>
+          <h2 id="projets-titre">En cours d'aménagement</h2>
+          <hr class="gold-rule">
+          <p class="lead">Neuf projets arrivent bientôt sur le marché. Soyez parmi les premiers informés.</p>
+          <div class="btn-row"><a class="btn btn--wa" data-wa-link href="/contact">Être informé en avant-première</a></div>
+        </div>
+        <ul class="projets">
+          <li><span class="projets-n">01</span><span class="projets-nom">Nkolyegué</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">02</span><span class="projets-nom">Ngali</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">03</span><span class="projets-nom">Ebang 2</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">04</span><span class="projets-nom">Ebang 3</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">05</span><span class="projets-nom">Ngoya</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">06</span><span class="projets-nom">Elig Essomballa</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">07</span><span class="projets-nom">Ovengul</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">08</span><span class="projets-nom">Nyom</span><span class="projets-tag">Bientôt disponible</span></li>
+          <li><span class="projets-n">09</span><span class="projets-nom">Fomakap</span><span class="projets-tag">Bientôt disponible</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">Vous ne trouvez pas votre bonheur ?</span>
+          <h2>Dites-nous ce que vous cherchez</h2>
+          <p class="lead">Budget, quartier, superficie : nous recherchons pour vous les terrains qui correspondent à votre projet.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--navy" href="/contact">Être alerté des nouveautés</a>
+          <a class="btn btn--wa" data-wa-link href="/contact">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="/" aria-label="Nova Immobilier, accueil"><img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier"></a>
+          <p>Lotissements et immobilier autour de Yaoundé, Cameroun.</p>
+        </div>
+        <nav aria-label="Liens du pied de page">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/terrains">Terrains à vendre</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/diaspora">Espace diaspora</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li data-cfg="adresse">—</li>
+            <li><a data-cfg="telephone" data-cfg-href="tel" href="/contact">—</a></li>
+            <li><a data-cfg="email" data-cfg-href="mail" href="/contact">—</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Nova Immobilier. Tous droits réservés.</span>
+        <span>Yaoundé, Cameroun</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/catalogue.js"></script>
+  <script src="/js/static-api.js"></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/terrains.js" defer></script>
+</body>
+</html>
