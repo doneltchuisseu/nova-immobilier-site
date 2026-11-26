@@ -3,7 +3,7 @@ services:
   - type: web
     name: nova-immobilier
     runtime: node
-    plan: starter            # un disque persistant est nécessaire pour la base et les photos
+    plan: free               # gratuit : pas de disque, données réinitialisées à chaque redémarrage
     buildCommand: npm install
     startCommand: npm run seed && npm start
     healthCheckPath: /api/config
@@ -27,10 +27,6 @@ services:
       - key: COMPANY_SITE
         value: www.novafoncier.com
       - key: DB_FILE
-        value: /var/data/nova.db
+        value: /tmp/nova.db
       - key: UPLOAD_DIR
-        value: /var/data/uploads
-    disk:
-      name: nova-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: /tmp/uploads
