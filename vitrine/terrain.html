@@ -21,19 +21,19 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="/" aria-label="Nova Immobilier, accueil">
+      <a class="logo" href="/index.html" aria-label="Nova Immobilier, accueil">
         <img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav" id="mainNav" aria-label="Navigation principale">
-        <a href="/">Accueil</a>
-        <a href="/terrains" aria-current="page">Terrains à vendre</a>
-        <a href="/services">Services</a>
-        <a href="/diaspora">Espace diaspora</a>
-        <a href="/a-propos">À propos</a>
-        <a href="/contact">Contact</a>
+        <a href="/index.html">Accueil</a>
+        <a href="/terrains.html" aria-current="page">Terrains à vendre</a>
+        <a href="/services.html">Services</a>
+        <a href="/diaspora.html">Espace diaspora</a>
+        <a href="/a-propos.html">À propos</a>
+        <a href="/contact.html">Contact</a>
         <a class="btn btn--gold btn--sm" href="#visite">Demander une visite</a>
       </nav>
     </div>
@@ -42,7 +42,7 @@
   <main id="contenu">
     <section class="section section--top">
       <div class="container">
-        <nav class="breadcrumb breadcrumb--dark" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/terrains">Terrains à vendre</a> / <span id="crumb">Terrain</span></nav>
+        <nav class="breadcrumb breadcrumb--dark" aria-label="Fil d'Ariane"><a href="/index.html">Accueil</a> / <a href="/terrains.html">Terrains à vendre</a> / <span id="crumb">Terrain</span></nav>
 
         <div id="fiche" aria-live="polite">
           <div class="empty-state empty-state--full"><div class="spinner" aria-hidden="true"></div><p>Chargement de la fiche…</p></div>
@@ -58,7 +58,7 @@
           <hr class="green-rule">
           <p class="lead">Indiquez vos coordonnées et vos disponibilités. Un conseiller Nova vous recontacte pour organiser la visite sur place.</p>
           <div class="btn-row">
-            <a class="btn btn--wa" data-wa-link href="/contact">Discuter sur WhatsApp</a>
+            <a class="btn btn--wa" data-wa-link href="/contact.html">Discuter sur WhatsApp</a>
           </div>
         </div>
 
@@ -108,25 +108,25 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="logo" href="/" aria-label="Nova Immobilier, accueil"><img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier"></a>
+          <a class="logo" href="/index.html" aria-label="Nova Immobilier, accueil"><img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier"></a>
           <p>Lotissements et immobilier autour de Yaoundé, Cameroun.</p>
         </div>
         <nav aria-label="Liens du pied de page">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="/a-propos">À propos</a></li>
-            <li><a href="/terrains">Terrains à vendre</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/diaspora">Espace diaspora</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href="/a-propos.html">À propos</a></li>
+            <li><a href="/terrains.html">Terrains à vendre</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/diaspora.html">Espace diaspora</a></li>
+            <li><a href="/contact.html">Contact</a></li>
           </ul>
         </nav>
         <div>
           <h4>Contact</h4>
           <ul>
             <li data-cfg="adresse">—</li>
-            <li><a data-cfg="telephone" data-cfg-href="tel" href="/contact">—</a></li>
-            <li><a data-cfg="email" data-cfg-href="mail" href="/contact">—</a></li>
+            <li><a data-cfg="telephone" data-cfg-href="tel" href="/contact.html">—</a></li>
+            <li><a data-cfg="email" data-cfg-href="mail" href="/contact.html">—</a></li>
           </ul>
         </div>
       </div>
@@ -137,8 +137,6 @@
     </div>
   </footer>
 
-  <script src="/js/config.js"></script>
-  <script src="/js/catalogue.js"></script>
   <script src="/js/static-api.js"></script>
   <script src="/js/common.js" defer></script>
   <script src="/js/terrain.js" defer></script>

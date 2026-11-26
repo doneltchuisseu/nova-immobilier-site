@@ -625,3 +625,16 @@ body { background: #ffffff; }
 .valeurs span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
 @media (max-width: 900px) { .apropos-grid { grid-template-columns: 1fr; } .apropos-visual img { aspect-ratio: 16 / 11; } .apropos-stat { left: 16px; } }
 @media (max-width: 520px) { .valeurs { grid-template-columns: 1fr; } }
+
+/* Services : cartes élégantes */
+.intro-services { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.svc { position: relative; background: #fff; border: 1px solid #dbe7f3; border-radius: 18px; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; box-shadow: 0 10px 26px -20px rgba(4,70,111,.35); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.svc::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, #2e7bbf, #04466f); transform: scaleX(.25); transform-origin: left; transition: transform .35s ease; }
+.svc:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -22px rgba(4,70,111,.5); border-color: #9cc6e8; }
+.svc:hover::before { transform: scaleX(1); }
+.svc-ic { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #eaf3fb, #d4e6f5); color: #04466f; display: grid; place-items: center; margin-bottom: 10px; }
+.svc-ic svg { width: 24px; height: 24px; }
+.svc-n { position: absolute; right: 18px; top: 16px; font: 600 .8rem var(--font-sans); letter-spacing: .12em; color: #9cc6e8; }
+.svc b { color: #04466f; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.2; font-weight: 600; }
+.svc span:not(.svc-ic):not(.svc-n) { color: #5b6878; font-size: .92rem; line-height: 1.5; }
+@media (max-width: 480px) { .intro-services { grid-template-columns: 1fr; } }

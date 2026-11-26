@@ -13,7 +13,7 @@
       <div class="empty-state empty-state--full">
         <h3>Ce terrain n'est plus disponible</h3>
         <p>Il a peut-être été vendu ou retiré du catalogue. Découvrez nos autres terrains.</p>
-        <a class="btn btn--navy" href="/terrains">Voir le catalogue</a>
+        <a class="btn btn--navy" href="/terrains.html">Voir le catalogue</a>
       </div>`;
   }
 
@@ -39,7 +39,7 @@
     setMeta('og:title', `${t.titre} à ${t.quartier} | Nova Immobilier`, 'property');
     setMeta('og:description', `${m2} m² à ${t.quartier}, Yaoundé, ${prixLabel(t)}.`, 'property');
     if (photos[0]) setMeta('og:image', location.origin + photos[0].url, 'property');
-    setCanonical(`/terrain?id=${t.id}`);
+    setCanonical(`/terrain.html?id=${t.id}`);
     setJsonLd(t, m2);
     $('#crumb').textContent = t.titre;
 

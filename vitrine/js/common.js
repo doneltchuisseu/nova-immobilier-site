@@ -141,13 +141,13 @@
     const label = `${t.titre}, ${t.quartier}`;
     return `
       <article class="card">
-        <a class="card-media" href="/terrain?id=${encodeURIComponent(t.id)}" aria-label="Voir la fiche de ${esc(label)}">
+        <a class="card-media" href="/terrain.html?id=${encodeURIComponent(t.id)}" aria-label="Voir la fiche de ${esc(label)}">
           ${cover}
           <span class="badge badge--${esc(t.statut)}">${esc(statusLabel(t))}</span>
           <span class="photo-count" aria-label="${photos.length} photo(s)">▣ ${photos.length}</span>
         </a>
         <div class="card-body">
-          <a class="card-title" href="/terrain?id=${encodeURIComponent(t.id)}">${esc(t.titre)} · ${esc(t.quartier)}, ${esc(t.ville || 'Yaoundé')}</a>
+          <a class="card-title" href="/terrain.html?id=${encodeURIComponent(t.id)}">${esc(t.titre)} · ${esc(t.quartier)}, ${esc(t.ville || 'Yaoundé')}</a>
           <div class="card-sub">${esc(new Intl.NumberFormat('fr-FR').format(t.superficie_m2))} m²${t.reference ? ' · Réf. ' + esc(t.reference) : ''}</div>
           <div class="chips">${chips}</div>
           <div class="card-price">${esc(prixLabel(t))}</div>
