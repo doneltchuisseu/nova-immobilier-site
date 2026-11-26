@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace administrateur | Nova Immobilier</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#admin-main">Aller au contenu</a>
+
+  <!-- Connexion -->
+  <div id="loginView" class="login-wrap" hidden>
+    <div class="login-card">
+      <div class="logo-mark" aria-hidden="true"></div>
+      <h1>Espace administrateur</h1>
+      <p>Connectez-vous pour gérer les terrains, les demandes de visite et les messages.</p>
+      <form id="loginForm" class="form" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPass">Mot de passe</label>
+          <input id="loginPass" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="btn btn--navy btn--block" type="submit" id="loginBtn">Se connecter</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tableau de bord -->
+  <div id="dashView" class="admin-shell" hidden>
+    <header class="admin-top">
+      <div class="container">
+        <div>
+          <b>Nova Immobilier</b> <small>· Administration</small>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--ghost btn--sm" href="/" target="_blank" rel="noopener">Voir le site</a>
+          <button class="btn btn--ghost btn--sm" type="button" id="logoutBtn">Se déconnecter</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main" id="admin-main">
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="Sections d'administration">
+          <button class="tab" role="tab" id="tab-terrains" aria-controls="panel-terrains" aria-selected="true" data-tab="terrains">Terrains <span class="pill" id="count-terrains">0</span></button>
+          <button class="tab" role="tab" id="tab-visites" aria-controls="panel-visites" aria-selected="false" data-tab="visites">Demandes de visite <span class="pill" id="count-visites" hidden>0</span></button>
+          <button class="tab" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected="false" data-tab="messages">Messages <span class="pill" id="count-messages" hidden>0</span></button>
+          <button class="tab" role="tab" id="tab-interets" aria-controls="panel-interets" aria-selected="false" data-tab="interets">Intérêts <span class="pill" id="count-interets" hidden>0</span></button>
+        </div>
+
+        <!-- Terrains -->
+        <section class="panel is-active" role="tabpanel" id="panel-terrains" aria-labelledby="tab-terrains">
+          <div class="panel-head">
+            <h2>Annonces de terrains</h2>
+            <button class="btn btn--gold" type="button" id="newTerrain">+ Ajouter un terrain</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Photo</th>
+                  <th scope="col">Terrain</th>
+                  <th scope="col">Quartier</th>
+                  <th scope="col">Superficie</th>
+                  <th scope="col">Prix (FCFA)</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Publié</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="terrainRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Visites -->
+        <section class="panel" role="tabpanel" id="panel-visites" aria-labelledby="tab-visites">
+          <div class="panel-head"><h2>Demandes de visite</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Reçue le</th>
+                  <th scope="col">Visiteur</th>
+                  <th scope="col">Terrain</th>
+                  <th scope="col">Date souhaitée</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="visitRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Intérêts -->
+        <section class="panel" role="tabpanel" id="panel-interets" aria-labelledby="tab-interets">
+          <div class="panel-head"><h2>Clients intéressés par un terrain</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Reçu le</th>
+                  <th scope="col">Client</th>
+                  <th scope="col">Terrain</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="interetRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Messages -->
+        <section class="panel" role="tabpanel" id="panel-messages" aria-labelledby="tab-messages">
+          <div class="panel-head"><h2>Messages du formulaire de contact</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Reçu le</th>
+                  <th scope="col">Expéditeur</th>
+                  <th scope="col">Sujet</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Lu</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="messageRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fiche terrain (ajout / modification) -->
+  <dialog class="modal" id="terrainModal" aria-labelledby="modalTitle">
+    <form class="modal-inner form" id="terrainForm" novalidate>
+      <div class="modal-head">
+        <h2 id="modalTitle">Nouveau terrain</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Fermer">×</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fTitre">Titre de l'annonce <span class="req" aria-hidden="true">*</span></label>
+          <input id="fTitre" name="titre" required maxlength="120" placeholder="Ex. Terrain titré, Bastos">
+          <span class="field-error" data-error-for="titre"></span>
+        </div>
+        <div class="field">
+          <label for="fRef">Référence interne</label>
+          <input id="fRef" name="reference" maxlength="40" placeholder="Ex. NI-2026-001">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fQuartier">Quartier <span class="req" aria-hidden="true">*</span></label>
+          <input id="fQuartier" name="quartier" required maxlength="80" placeholder="Ex. Bastos">
+          <span class="field-error" data-error-for="quartier"></span>
+        </div>
+        <div class="field">
+          <label for="fStatut">Statut</label>
+          <select id="fStatut" name="statut">
+            <option value="disponible">Disponible</option>
+            <option value="reserve">Réservé</option>
+            <option value="vendu">Vendu</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fSurface">Superficie (m²) <span class="req" aria-hidden="true">*</span></label>
+          <input id="fSurface" name="superficie_m2" inputmode="numeric" required placeholder="Ex. 500">
+          <span class="field-error" data-error-for="superficie_m2"></span>
+        </div>
+        <div class="field">
+          <label for="fPrix">Prix en FCFA</label>
+          <input id="fPrix" name="prix_fcfa" inputmode="numeric" placeholder="Vide = Prix sur demande">
+          <span class="field-error" data-error-for="prix_fcfa"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fDesc">Description</label>
+        <textarea id="fDesc" name="description" maxlength="5000" placeholder="Présentez le terrain, son environnement, son accès, ses atouts."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="fCarac">Caractéristiques</label>
+        <textarea id="fCarac" name="caracteristiques" rows="4" placeholder="Une caractéristique par ligne&#10;Ex. Titre foncier&#10;Route bitumée&#10;Eau et électricité à proximité"></textarea>
+      </div>
+
+      <label class="checkbox"><input type="checkbox" name="publie" id="fPublie" checked> Publier sur le site</label>
+
+      <div class="form-status" id="modalStatus" role="status"></div>
+
+      <div class="btn-row">
+        <button class="btn btn--navy" type="submit" id="saveBtn">Enregistrer</button>
+        <button class="btn btn--line" type="button" data-close>Annuler</button>
+      </div>
+
+      <div id="photoBlock" hidden>
+        <h3 class="h3-photos">Photos</h3>
+        <p class="hint">JPG, PNG ou WebP, 5 Mo maximum par photo. Enregistrez le terrain avant d'ajouter des photos.</p>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="dropzone dropzone--spaced">
+          <label for="fPhotos">Ajouter des photos</label>
+          <input id="fPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <div class="btn-row btn-row--center">
+            <button class="btn btn--navy btn--sm" type="button" id="uploadBtn">Téléverser</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

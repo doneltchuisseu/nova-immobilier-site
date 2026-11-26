@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terrain à Yaoundé | Nova Immobilier</title>
+  <meta name="description" content="Fiche détaillée d'un terrain à Yaoundé : photos, quartier, superficie, prix en FCFA et caractéristiques. Demandez une visite avec Nova Immobilier.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova Immobilier">
+  <meta property="og:locale" content="fr_CM">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" aria-label="Nova Immobilier, accueil">
+        <img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/terrains" aria-current="page">Terrains à vendre</a>
+        <a href="/services">Services</a>
+        <a href="/diaspora">Espace diaspora</a>
+        <a href="/a-propos">À propos</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn--gold btn--sm" href="#visite">Demander une visite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="section section--top">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb--dark" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/terrains">Terrains à vendre</a> / <span id="crumb">Terrain</span></nav>
+
+        <div id="fiche" aria-live="polite">
+          <div class="empty-state empty-state--full"><div class="spinner" aria-hidden="true"></div><p>Chargement de la fiche…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="visite" aria-labelledby="visite-titre" hidden>
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">Visite du terrain</span>
+          <h2 id="visite-titre">Demander une visite</h2>
+          <hr class="green-rule">
+          <p class="lead">Indiquez vos coordonnées et vos disponibilités. Un conseiller Nova vous recontacte pour organiser la visite sur place.</p>
+          <div class="btn-row">
+            <a class="btn btn--wa" data-wa-link href="/contact">Discuter sur WhatsApp</a>
+          </div>
+        </div>
+
+        <form class="card-form form" id="visiteForm" novalidate>
+          <input type="hidden" name="terrain_id" id="terrainId">
+          <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="vNom">Nom complet <span class="req" aria-hidden="true">*</span></label>
+              <input id="vNom" name="nom" required maxlength="120" autocomplete="name">
+              <span class="field-error" data-error-for="nom"></span>
+            </div>
+            <div class="field">
+              <label for="vTel">Téléphone <span class="req" aria-hidden="true">*</span></label>
+              <input id="vTel" name="telephone" type="tel" required maxlength="25" autocomplete="tel" placeholder="+237 6XX XXX XXX">
+              <span class="field-error" data-error-for="telephone"></span>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="vEmail">Email</label>
+              <input id="vEmail" name="email" type="email" maxlength="254" autocomplete="email">
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+            <div class="field">
+              <label for="vDate">Date souhaitée</label>
+              <input id="vDate" name="date_souhaitee" type="date">
+              <span class="field-error" data-error-for="date_souhaitee"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vMsg">Message (facultatif)</label>
+            <textarea id="vMsg" name="message" maxlength="1000" placeholder="Précisez vos disponibilités ou vos questions."></textarea>
+            <span class="field-error" data-error-for="message"></span>
+          </div>
+          <div class="form-status" id="visiteStatus" role="status"></div>
+          <div>
+            <button class="btn btn--gold" type="submit" id="visiteBtn">Envoyer ma demande de visite</button>
+          </div>
+          <p class="hint">Vos données servent uniquement à organiser votre visite et à vous répondre.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="/" aria-label="Nova Immobilier, accueil"><img class="logo-img" src="/img/logo.webp" width="190" height="190" alt="Nova Immobilier, lotissements et immobilier"></a>
+          <p>Lotissements et immobilier autour de Yaoundé, Cameroun.</p>
+        </div>
+        <nav aria-label="Liens du pied de page">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/terrains">Terrains à vendre</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/diaspora">Espace diaspora</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li data-cfg="adresse">—</li>
+            <li><a data-cfg="telephone" data-cfg-href="tel" href="/contact">—</a></li>
+            <li><a data-cfg="email" data-cfg-href="mail" href="/contact">—</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Nova Immobilier. Tous droits réservés.</span>
+        <span>Yaoundé, Cameroun</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js" defer></script>
+  <script src="/js/terrain.js" defer></script>
+</body>
+</html>

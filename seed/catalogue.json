@@ -1,0 +1,98 @@
+[
+  {
+    "reference": "CAT-01",
+    "titre": "Ebang 1",
+    "quartier": "Soa",
+    "superficie_m2": 8768,
+    "photo": "t01.jpg",
+    "description": "Situé dans l'arrondissement de Soa, à Ebang 1. Terrain en zone habitée, avec l'électricité disponible à proximité. Superficie d'environ 0,88 hectare.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-02",
+    "titre": "Angon 1",
+    "quartier": "Mbankomo",
+    "superficie_m2": 7431,
+    "photo": "t02.jpg",
+    "description": "Situé à Angon, dans l'arrondissement de Mbankomo, aux portes de Yaoundé. Superficie d'environ 0,74 hectare.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-03",
+    "titre": "Angon 2",
+    "quartier": "Mbankomo",
+    "superficie_m2": 12244,
+    "photo": "t03.jpg",
+    "description": "Second site d'Angon, dans l'arrondissement de Mbankomo, aux portes de Yaoundé. Superficie d'environ 1,22 hectare.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-04",
+    "titre": "Mfou",
+    "quartier": "Mfou",
+    "superficie_m2": 14826,
+    "photo": "t04.jpg",
+    "description": "Grande parcelle située à Mfou, à proximité de Yaoundé. Superficie d'environ 1,48 hectare.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-05",
+    "titre": "Angongo",
+    "quartier": "Mbankomo",
+    "superficie_m2": 4500,
+    "photo": "t05.jpg",
+    "description": "Situé à Mbankomo, aux environs de Yaoundé, le long de la route goudronnée. Superficie d'environ 0,45 hectare.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-06",
+    "titre": "Ongot",
+    "quartier": "Mbankomo",
+    "superficie_m2": 21500,
+    "photo": "t06.jpg",
+    "description": "Situé à Mbankomo, à 800 m de l'autoroute Douala–Yaoundé. Superficie d'environ 2,15 hectares.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-07",
+    "titre": "Nkolmeyang",
+    "quartier": "Route de l'Est",
+    "superficie_m2": 32800,
+    "photo": "t07.jpg",
+    "description": "Situé sur la route de l'Est, à 1 km de l'axe menant vers l'Est-Cameroun et de la chapelle Saint-Pierre, à 3 km de Nkoabang. Superficie d'environ 3,28 hectares.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  },
+  {
+    "reference": "CAT-08",
+    "titre": "Afanayoa",
+    "quartier": "Afanayoa",
+    "superficie_m2": 4000,
+    "photo": "t08.jpg",
+    "description": "Situé dans Yaoundé, à Afanayoa. Superficie d'environ 0,40 hectare.",
+    "caracteristiques": [
+      "Titre foncier : oui",
+      "Prix : sur demande, par WhatsApp"
+    ]
+  }
+]
