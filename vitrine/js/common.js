@@ -130,28 +130,38 @@
     return { disponible: 'Disponible', reserve: 'Réservé', vendu: 'Vendu' }[t.statut] || t.statut_label || '';
   }
 
-  // Carte de terrain : photo, zone, superficie, points clés, bouton « Ça m'intéresse ».
+  // Carte de terrain : photo, statut, zone, chiffres clés, prix et bouton « Ça m'intéresse ».
+  const ICON = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h5M15 4v5M9 20v-5"/></svg>',
+    deed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>',
+    cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.5-2h5L16 6"/></svg>'
+  };
   function terrainCard(t) {
     const photos = t.photos || [];
     const cover = photos[0]
       ? `<img src="${esc(photos[0].url)}" alt="${esc(t.titre)}, ${esc(t.quartier)}" loading="lazy" decoding="async">`
       : `<div class="placeholder">${LAND_ICON}</div>`;
-    const points = (t.caracteristiques || []).filter((c) => !/^prix/i.test(c)).slice(0, 3);
-    const chips = points.map((p) => `<span class="chip">${esc(p.replace(/ : oui$/i, ''))}</span>`).join('');
+    const hasDeed = (t.caracteristiques || []).some((c) => /titre foncier/i.test(c));
     const label = `${t.titre}, ${t.quartier}`;
     return `
       <article class="card">
         <a class="card-media" href="/terrain.html?id=${encodeURIComponent(t.id)}" aria-label="Voir la fiche de ${esc(label)}">
           ${cover}
           <span class="badge badge--${esc(t.statut)}">${esc(statusLabel(t))}</span>
-          <span class="photo-count" aria-label="${photos.length} photo(s)">▣ ${photos.length}</span>
+          <span class="photo-count">${ICON.cam} ${photos.length}</span>
         </a>
         <div class="card-body">
-          <a class="card-title" href="/terrain.html?id=${encodeURIComponent(t.id)}">${esc(t.titre)} · ${esc(t.quartier)}, ${esc(t.ville || 'Yaoundé')}</a>
-          <div class="card-sub">${esc(new Intl.NumberFormat('fr-FR').format(t.superficie_m2))} m²${t.reference ? ' · Réf. ' + esc(t.reference) : ''}</div>
-          <div class="chips">${chips}</div>
-          <div class="card-price">${esc(prixLabel(t))}</div>
-          <button class="btn btn--blue btn--block" type="button" data-interest="${esc(t.id)}" data-label="${esc(label)}">Ça m'intéresse</button>
+          <a class="card-title" href="/terrain.html?id=${encodeURIComponent(t.id)}">${esc(t.titre)}</a>
+          <div class="card-loc">${ICON.pin}<span>${esc(t.quartier)}, ${esc(t.ville || 'Yaoundé')}</span></div>
+          <ul class="card-facts">
+            <li>${ICON.area}<span>${esc(new Intl.NumberFormat('fr-FR').format(t.superficie_m2))} m²</span></li>
+            ${hasDeed ? `<li>${ICON.deed}<span>Titre foncier</span></li>` : ''}
+          </ul>
+          <div class="card-foot">
+            <div class="card-price">${esc(prixLabel(t))}</div>
+            <button class="btn btn--blue" type="button" data-interest="${esc(t.id)}" data-label="${esc(label)}">Ça m'intéresse</button>
+          </div>
         </div>
       </article>`;
   }
