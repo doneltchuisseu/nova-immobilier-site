@@ -17,7 +17,7 @@
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">
   {
@@ -31,7 +31,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
@@ -55,167 +55,116 @@
   </header>
 
   <main id="contenu">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow eyebrow--light">Lotissements &amp; immobilier · Yaoundé et environs</span>
-          <h1>Des terrains titrés, <em>aux portes de Yaoundé</em></h1>
-          <p class="lead">Nova Immobilier lotit, aménage et vend des terrains autour de Yaoundé. Des parcelles identifiées, des voies d'accès ouvertes et un interlocuteur unique, de la première visite à la concrétisation de votre projet.</p>
-          <div class="hero-actions">
-            <a class="btn btn--gold" href="/terrains.html">Découvrir nos terrains</a>
-            <a class="btn btn--ghost" href="/contact.html">Planifier une visite</a>
-          </div>
-          <div class="hero-badges">
-            <span>Titre foncier pour chaque terrain</span>
-            <span>Voies d'accès aménagées</span>
-            <span>Paiement échelonné</span>
-            <span>Partenaire BF Design</span>
+    <section class="h2-hero" aria-labelledby="hero-titre">
+      <div class="container h2-hero__inner">
+        <div class="h2-hero__text">
+          <span class="h2-eyebrow"><span class="h2-eyebrow__line" aria-hidden="true"></span>Lotissements · Yaoundé et environs</span>
+          <h1 id="hero-titre">Des terrains titrés,<br><em>aux portes de Yaoundé.</em></h1>
+          <p class="h2-lead">Nova Immobilier lotit, aménage et vend des terrains autour de Yaoundé. Chaque parcelle est présentée avec sa superficie, sa zone et son titre foncier.</p>
+          <div class="h2-actions">
+            <a class="h2-btn h2-btn--light" href="/terrains.html">Voir les terrains <span aria-hidden="true">→</span></a>
+            <a class="h2-btn h2-btn--ghost" data-wa-link href="/contact.html">Écrire sur WhatsApp</a>
           </div>
         </div>
-
-        <aside class="hero-card" aria-label="Nos terrains en bref">
-          <div class="big">8 terrains</div>
-          <p>Disponibles autour de Yaoundé, de 4 000 à 32 800 m², tous avec titre foncier.</p>
-          <ul>
-            <li><i>1</i><span>Des terrains clairement identifiés, avec leur superficie et leur zone</span></li>
-            <li><i>2</i><span>Des voies d'accès ouvertes et aménagées</span></li>
-            <li><i>3</i><span>Des facilités de paiement adaptées à votre projet</span></li>
-            <li><i>4</i><span>Un interlocuteur unique, de la visite à la signature</span></li>
-          </ul>
+        <aside class="h2-glass" aria-label="Nova Immobilier en chiffres">
+          <b>8</b><span>terrains disponibles</span>
+          <hr>
+          <b class="h2-glass__sm">100 000+ m²</b><span>à vendre · 9 projets en cours</span>
         </aside>
       </div>
     </section>
 
-    <section class="section section--white" id="catalogue" aria-labelledby="dispo">
+    <div class="container">
+      <form class="h2-search" action="/terrains.html" method="get" aria-label="Rechercher un terrain">
+        <div class="h2-search__field">
+          <label for="sQuartier">Secteur</label>
+          <select id="sQuartier" name="quartier"><option value="">Tous les secteurs</option></select>
+        </div>
+        <div class="h2-search__field">
+          <label for="sSurface">Superficie</label>
+          <select id="sSurface" name="surface">
+            <option value="">Toutes superficies</option>
+            <option value="s">Moins de 5 000 m²</option>
+            <option value="m">5 000 à 15 000 m²</option>
+            <option value="l">Plus de 15 000 m²</option>
+          </select>
+        </div>
+        <div class="h2-search__field">
+          <label for="sStatut">Statut</label>
+          <select id="sStatut" name="statut">
+            <option value="">Tous</option>
+            <option value="disponible" selected>Disponible</option>
+          </select>
+        </div>
+        <button class="h2-btn h2-btn--blue" type="submit">Rechercher</button>
+      </form>
+    </div>
+
+    <section class="h2-section" id="catalogue" aria-labelledby="dispo">
       <div class="container">
-        <div class="row-head">
+        <div class="h2-head">
           <div>
-            <span class="eyebrow">Disponibilités</span>
-            <h2 id="dispo" class="h2-tight">Nos terrains disponibles</h2>
+            <span class="h2-kicker">Catalogue 2026</span>
+            <h2 id="dispo">Nos terrains <em>disponibles</em></h2>
           </div>
-          <a class="btn btn--line" href="/terrains.html">Voir tout le catalogue</a>
+          <a class="h2-link" href="/terrains.html">Voir les 8 terrains <span aria-hidden="true">→</span></a>
         </div>
         <div class="grid-3" id="featured" aria-live="polite">
-          <div class="empty-state empty-state--full">
-            <div class="spinner" aria-hidden="true"></div>
-            <p>Chargement des disponibilités…</p>
-          </div>
+          <div class="empty-state empty-state--full"><div class="spinner" aria-hidden="true"></div><p>Chargement des terrains…</p></div>
         </div>
       </div>
     </section>
 
-    <section class="band" aria-label="Nova Immobilier en chiffres">
+    <section class="h2-section h2-section--pale" aria-labelledby="services-titre">
       <div class="container">
-        <div><b>8</b><span>Terrains disponibles</span></div>
-        <div><b>100 000+</b><span>m² à vendre</span></div>
-        <div><b>6</b><span>Projets en cours</span></div>
-        <div><b>1</b><span>Interlocuteur unique</span></div>
-      </div>
-    </section>
-
-    <section class="section section--white intro-block" aria-labelledby="intro-titre">
-      <div class="container intro-grid">
-        <div>
-          <span class="eyebrow">Bienvenue chez Nova Immobilier</span>
-          <h2 id="intro-titre">Un terrain bien choisi, premier pas vers votre projet</h2>
-          <hr class="gold-rule">
-          <p class="lead">Nova Immobilier lotit, aménage et vend des terrains autour de Yaoundé. Chaque parcelle est présentée avec sa superficie, sa zone et son titre foncier, et un interlocuteur unique reste à vos côtés, de la première visite à la concrétisation de votre projet.</p>
-          <p class="lead">Aujourd'hui, <b>8 terrains</b> sont disponibles, de 4 000 à plus de 30 000 m², et <b>neuf nouveaux projets</b> sont en cours d'aménagement.</p>
-        </div>
-        <ul class="intro-services" aria-label="Nos services">
-          <li class="svc"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 19l6-8 4 5 3-4 5 7z"/><path d="M3 19h18"/></svg></span><span class="svc-n">01</span><b>Vente de terrains</b><span>Parcelles lotissées, prêtes à bâtir.</span></li>
-          <li class="svc"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span><span class="svc-n">02</span><b>Services topographiques</b><span>Bornage et plans de vos parcelles.</span></li>
-          <li class="svc"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 20l3-16M19 20l-3-16"/><path d="M12 6v2M12 11v2M12 16v2"/></svg></span><span class="svc-n">03</span><b>Ouverture de voies</b><span>Accès aménagés avec nos partenaires BTP.</span></li>
-          <li class="svc"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></span><span class="svc-n">04</span><b>Appui notarial</b><span>Mise en relation avec notre notaire partenaire.</span></li>
-          <li class="svc"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="svc-n">05</span><b>Paiement échelonné</b><span>Des facilités adaptées à votre projet.</span></li>
-          <li class="svc"><span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="svc-n">06</span><b>Construction</b><span>Avec BF Design, du terrain à la maison.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="pourquoi">
-      <div class="container center">
-        <span class="eyebrow">Pourquoi Nova</span>
-        <h2 id="pourquoi">Une exigence qui fait la différence</h2>
-        <hr class="green-rule">
-        <p class="lead">Acheter un terrain est un engagement pour plusieurs années. Nous travaillons pour que ce choix soit éclairé, serein et durable.</p>
-      </div>
-      <div class="container grid-3">
-        <article class="feature">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Terrains identifiés</h3>
-          <p>Chaque parcelle est présentée avec sa superficie, sa zone et son titre foncier.</p>
-        </article>
-        <article class="feature">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
-          <h3>Voies d'accès ouvertes</h3>
-          <p>Nous ouvrons et aménageons les voies de nos lotissements, pour que chaque parcelle soit facile à rejoindre.</p>
-        </article>
-        <article class="feature">
-          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-          <h3>Paiement échelonné</h3>
-          <p>Des facilités de paiement adaptées à votre projet, discutées avec notre équipe.</p>
-        </article>
-      </div>
-    </section>
-
-    
-    <section class="section section--white" aria-labelledby="realisations">
-      <div class="container two-col">
-        <div>
-          <span class="eyebrow">Nos réalisations</span>
-          <h2 id="realisations">Des voies ouvertes, des terrains accessibles</h2>
-          <hr class="gold-rule">
-          <p class="lead">Nos équipes et nos engins aménagent les voies d'accès de chaque lotissement, pour que chaque parcelle soit facile à rejoindre.</p>
-          <ul class="tags-check">
-            <li>Ouverture de voies</li><li>Terrassement</li><li>Accès aux parcelles</li>
-          </ul>
-        </div>
-        <figure class="figure-reset"><img class="rounded-img" src="/img/voie.jpg" alt="Voie d'accès ouverte dans un lotissement Nova Immobilier" loading="lazy" width="1600" height="900"></figure>
-      </div>
-      <div class="gallery-strip">
-        <img src="/img/engin-1.jpg" alt="Engin de terrassement sur un chantier Nova" loading="lazy">
-        <img src="/img/engin-2.jpg" alt="Engin de terrassement sur un chantier Nova" loading="lazy">
-        <img src="/img/engin-3.jpg" alt="Engin de terrassement sur un chantier Nova" loading="lazy">
-        <img src="/img/engin-4.jpg" alt="Engin de terrassement sur un chantier Nova" loading="lazy">
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="visite">
-      <div class="container two-col">
-        <div>
-          <span class="eyebrow">Visite du terrain</span>
-          <h2 id="visite">Visiter le terrain avant de décider</h2>
-          <hr class="green-rule">
-          <p class="lead">Chaque fiche de terrain permet de demander une visite. Indiquez vos disponibilités, un conseiller vous recontacte pour organiser le déplacement sur place.</p>
-          <div class="hero-actions hero-actions--spaced">
-            <a class="btn btn--navy" href="/terrains.html">Choisir un terrain</a>
-            <a class="btn btn--line" href="/services.html">Nos services</a>
+        <span class="h2-kicker">Nos services</span>
+        <h2 id="services-titre">Du terrain <em>jusqu'à la maison</em></h2>
+        <div class="h2-bento">
+          <a class="h2-bento__big" href="/services.html">
+            <img src="/img/engin-1.jpg" alt="Engin de terrassement ouvrant une voie dans un lotissement Nova" loading="lazy">
+            <div class="h2-bento__overlay">
+              <h3>Ouverture de voies &amp; construction</h3>
+              <p>Terrassement, accès aménagés, et construction de votre maison avec BF Design.</p>
+            </div>
+          </a>
+          <div class="h2-bento__tiles">
+            <article class="h2-tile"><span class="h2-tile__n">01</span><h3>Vente de terrains</h3><p>Parcelles lotissées, prêtes à bâtir, autour de Yaoundé.</p></article>
+            <article class="h2-tile"><span class="h2-tile__n">02</span><h3>Topographie</h3><p>Bornage et plans précis de vos parcelles.</p></article>
+            <article class="h2-tile"><span class="h2-tile__n">03</span><h3>Appui notarial</h3><p>Mise en relation avec notre notaire partenaire.</p></article>
+            <article class="h2-tile"><span class="h2-tile__n">04</span><h3>Paiement échelonné</h3><p>Des facilités adaptées à votre projet.</p></article>
           </div>
         </div>
-        <div class="feature feature--pad">
-          <h3>Comment ça se passe ?</h3>
-          <ol class="steps">
-            <li><b>Contactez-nous</b> sur WhatsApp pour découvrir les terrains.</li>
-            <li><b>Visitez</b> : nous organisons la visite du terrain qui vous intéresse.</li>
-            <li><b>Choisissez</b> votre parcelle et vos modalités de paiement.</li>
-            <li><b>Concrétisez</b> votre achat avec notre équipe et notre notaire partenaire.</li>
+      </div>
+    </section>
+
+    <section class="h2-section" aria-labelledby="diaspora-titre">
+      <div class="container h2-split">
+        <div class="h2-split__media">
+          <img src="/img/parcelle-mfou.jpg" alt="Parcelle verdoyante à Mfou, aux environs de Yaoundé" loading="lazy">
+          <div class="h2-split__tag"><span>Depuis l'étranger</span><b>Suivi à distance</b></div>
+        </div>
+        <div>
+          <span class="h2-kicker">Espace diaspora</span>
+          <h2 id="diaspora-titre">Investir au pays,<br><em>depuis chez vous.</em></h2>
+          <ol class="h2-steps">
+            <li><span>1</span><div><b>Choisissez</b><p>Photos, zone, superficie et titre foncier.</p></div></li>
+            <li><span>2</span><div><b>Échangez</b><p>WhatsApp, téléphone ou email.</p></div></li>
+            <li><span>3</span><div><b>Visitez</b><p>Un conseiller Nova sur place.</p></div></li>
+            <li><span>4</span><div><b>Concrétisez</b><p>Avec notre notaire partenaire.</p></div></li>
           </ol>
+          <a class="h2-link" href="/diaspora.html">Découvrir l'espace diaspora <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section section--flush-top">
+    <section class="h2-section h2-section--tight">
       <div class="container">
-        <div class="cta">
+        <div class="h2-cta">
           <div>
-            <h2>Un projet de terrain à Yaoundé ?</h2>
-            <p>Parlez-en directement avec notre équipe par WhatsApp ou par le formulaire de contact.</p>
+            <h2>Un terrain vous intéresse ?</h2>
+            <p>Écrivez-nous : nous organisons la visite.</p>
           </div>
-          <div class="btn-row">
-            <a class="btn btn--wa" data-wa-link href="/contact.html">WhatsApp</a>
-            <a class="btn btn--gold" href="/contact.html">Nous écrire</a>
-          </div>
+          <a class="h2-btn h2-btn--wa" data-wa-link href="/contact.html">WhatsApp · +237 681 656 221</a>
         </div>
       </div>
     </section>
@@ -257,5 +206,6 @@
   <script src="/js/static-api.js"></script>
   <script src="/js/common.js" defer></script>
   <script src="/js/home.js" defer></script>
+  <script src="/js/home-search.js" defer></script>
 </body>
 </html>

@@ -7,11 +7,17 @@
   const count = $('#count');
   let all = [];
 
+  // Filtres reçus depuis la barre de recherche de l'accueil
+  const params = new URLSearchParams(location.search);
+  const surface = params.get('surface') || '';
+  const inSurface = (m2) => !surface || (surface === 's' && m2 < 5000) || (surface === 'm' && m2 >= 5000 && m2 <= 15000) || (surface === 'l' && m2 > 15000);
+
   function render() {
     const q = $('#q').value.trim().toLowerCase();
     const quartier = $('#quartier').value;
     const statut = $('#statut').value;
     const list = all.filter((t) =>
+      inSurface(t.superficie_m2) &&
       (!quartier || t.quartier === quartier) &&
       (!statut || t.statut === statut) &&
       (!q || `${t.titre} ${t.quartier} ${t.reference || ''}`.toLowerCase().includes(q))
@@ -39,6 +45,8 @@
         const opt = new Option(q, q);
         select.add(opt);
       });
+      if (params.get('quartier')) select.value = params.get('quartier');
+      if (params.get('statut')) $('#statut').value = params.get('statut');
       render();
     } catch (e) {
       grid.innerHTML = `<div class="empty-state empty-state--full"><p>${esc(e.message)}</p></div>`;
