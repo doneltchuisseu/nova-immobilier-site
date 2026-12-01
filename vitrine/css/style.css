@@ -657,3 +657,6 @@ body { background: #ffffff; }
 .card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid #e8eef5; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .card-foot .card-price { font-size: 1.1rem; color: #04466f; margin: 0; padding: 0; border: 0; }
 .card-foot .btn { padding: 10px 16px; font-size: .88rem; }
+
+/* Compteur de photos : taille naturelle */
+.photo-count { left: auto; top: auto; width: auto; }
